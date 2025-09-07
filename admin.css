@@ -1,0 +1,120 @@
+/* Tema Administrativo */
+.admin-theme {
+    --admin-primary: #2c3e50;
+    --admin-secondary: #34495e;
+    --admin-accent: #3498db;
+    --admin-text: #ecf0f1;
+    --admin-border: #7f8c8d;
+    background-color: #f5f6fa;
+}
+
+.admin-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.admin-header {
+    background-color: var(--admin-primary);
+    color: var(--admin-text);
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-section {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.admin-btn {
+    background-color: var(--admin-accent);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.admin-btn:hover {
+    background-color: #2980b9;
+}
+
+/* Formulários */
+.taxas-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.taxas-form input,
+.taxas-form select {
+    padding: 10px;
+    border: 1px solid var(--admin-border);
+    border-radius: 4px;
+}
+
+/* Tabelas */
+.historico-table,
+.usuarios-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.historico-table th,
+.historico-table td,
+.usuarios-table th,
+.usuarios-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.historico-table th,
+.usuarios-table th {
+    background-color: var(--admin-secondary);
+    color: var(--admin-text);
+}
+
+/* Filtros */
+.filtros {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.filtros input,
+.filtros select {
+    padding: 8px;
+    border: 1px solid var(--admin-border);
+    border-radius: 4px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .taxas-form {
+        grid-template-columns: 1fr;
+    }
+
+    .filtros {
+        flex-direction: column;
+    }
+
+    .admin-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .admin-header button {
+        margin-top: 10px;
+    }
+}

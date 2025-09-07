@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - Calculadora de Compra Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-theme">
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>Painel Administrativo</h1>
+        </header>
+        <div class="admin-content">
+            <section class="admin-section">
+                <h2>Atualizar Taxa de Câmbio BAI</h2>
+                <div class="taxa-bai-form" style="margin-top:20px;">
+                    <input type="number" id="taxaCambioBAI" step="0.01" min="0" placeholder="Ex: 950.00">
+                    <button onclick="salvarTaxaBAI()" class="admin-btn">Salvar Taxa BAI</button>
+                    <p id="mensagemTaxaBAI"></p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        import { salvarTaxaCambioBAI, supabase } from './supabase.js';
+
+        // Carregar taxa salva do banco ao abrir
+        window.onload = async function() {
+            const { data, error } = await supabase
+                .from('taxas_cambio')
+                .select('taxa')
+                .eq('banco', 'BAI')
+                .single();
+            if (data && data.taxa) {
+                document.getElementById('taxaCambioBAI').value = data.taxa;
+            }
+        };
+
+        async function salvarTaxaBAI() {
+            const taxa = document.getElementById('taxaCambioBAI').value;
+            if (!taxa || isNaN(taxa) || taxa <= 0) {
+                document.getElementById('mensagemTaxaBAI').textContent = 'Insira um valor válido para a taxa.';
+                return;
+            }
+            const { error } = await salvarTaxaCambioBAI(parseFloat(taxa));
+            if (error) {
+                document.getElementById('mensagemTaxaBAI').textContent = 'Erro ao salvar taxa no banco.';
+            } else {
+                document.getElementById('mensagemTaxaBAI').textContent = 'Taxa de câmbio BAI salva com sucesso!';
+            }
+        }
+    </script>
+    <script>
+        // Carregar taxa salva ao abrir
+        window.onload = function() {
+            const taxaSalva = localStorage.getItem('taxaCambioBAI');
+            if (taxaSalva) {
+                document.getElementById('taxaCambioBAI').value = taxaSalva;
+            }
+        };
+
+        function salvarTaxaBAI() {
+            const taxa = document.getElementById('taxaCambioBAI').value;
+            if (!taxa || isNaN(taxa) || taxa <= 0) {
+                document.getElementById('mensagemTaxaBAI').textContent = 'Insira um valor válido para a taxa.';
+                return;
+            }
+            localStorage.setItem('taxaCambioBAI', taxa);
+            document.getElementById('mensagemTaxaBAI').textContent = 'Taxa de câmbio BAI salva com sucesso!';
+        }
+    </script>
+</body>
+</html>

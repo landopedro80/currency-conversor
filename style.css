@@ -1,0 +1,337 @@
+/* Variáveis de Cores */
+:root {
+    /* Cores dos bancos */
+    --cor-principal-bai: #0033A0;
+    --cor-secundaria-bai: #0055D4;
+
+    /* Cores do gradiente do fundo do container */
+    --cor-gradiente-1: #2E7D8C;
+    --cor-gradiente-2: #B57248;
+    
+    /* Cores base */
+    --cor-fundo: #F0F8FF;
+    --cor-texto: #333333;
+    --cor-fundo-card: #FFFFFF;
+    --cor-principal: #0033A0; /* Default principal color */
+    --cor-erro: #e74c3c;
+}
+
+/* Estilos Gerais */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 15px;
+    box-sizing: border-box;
+    transition: background 0.5s ease;
+}
+
+/* Estilos de Autenticação */
+.auth-container {
+    background-color: var(--cor-fundo-card);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%;    
+    max-width: 400px;
+}
+
+.auth-box {
+    text-align: center;
+}
+
+.auth-tabs {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    gap: 10px;
+}
+
+.auth-tab {
+    padding: 10px 20px;
+    border: none;
+    background: none;
+    color: var(--cor-texto);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.auth-tab.active {
+    border-bottom-color: var(--cor-principal);
+    color: var(--cor-principal);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.auth-form input {
+    padding: 12px;
+    border: 2px solid var(--cor-secundaria);
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid var(--cor-secundaria);
+}
+
+.auth-divider span {
+    padding: 0 10px;
+    color: var(--cor-texto);
+    font-size: 0.9em;
+}
+
+.google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    color: #757575;
+    border: 1px solid #ddd;
+    font-weight: 500;
+    font-size: 1em;
+    padding: 12px 20px;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.google-btn:hover {
+    background-color: #f5f5f5;
+}
+
+.google-btn img {
+    width: 18px;
+    height: 18px;
+}
+
+.auth-error {
+    color: #e74c3c;
+    font-size: 0.9em;
+    min-height: 20px;
+}
+
+/* Tema para o BAI (controla as cores dos elementos) */
+body.theme-bai {
+    --cor-principal: var(--cor-principal-bai);
+    --cor-secundaria: var(--cor-secundaria-bai);
+}
+
+/* Aplica o gradiente apenas ao container do BAI */
+body.theme-bai .container {
+    background: linear-gradient(to bottom, var(--cor-gradiente-1), var(--cor-gradiente-2));
+}
+
+/* Tema para o BFA (cores suavizadas) */
+body.theme-bfa {
+    --cor-principal: #002A5C; /* Azul escuro do BFA (mantido) */
+    --cor-secundaria: #D84315; /* Laranja mais escuro e sóbrio */
+}
+
+/* Aplica o gradiente ao container do BFA */
+body.theme-bfa .container {
+    background: linear-gradient(to bottom, #E65100, #D84315); /* Gradiente laranja mais suave */
+}
+
+/* Tema para o BCI (baseado na nova imagem) */
+body.theme-bci {
+    --cor-principal: #E6007E; /* Rosa do BCI */
+    --cor-secundaria: #C3006A; /* Rosa mais escuro */
+}
+
+/* Aplica o gradiente ao container do BCI */
+body.theme-bci .container {
+    background: linear-gradient(to bottom, #2F4B4B, #1A2E2E); /* Gradiente verde escuro */
+}
+
+/* O texto dentro dos containers com gradiente fica branco para contraste (APENAS BAI) */
+body.theme-bai .container h1, body.theme-bai .container p, body.theme-bai .container h2, body.theme-bai .container #valorKwanza, body.theme-bai .container #valorDescontado {
+    color: #FFFFFF;
+}
+
+/* Para o BFA, o texto fica azul escuro */
+body.theme-bfa .container p, body.theme-bfa .container h2 {
+    color: #002A5C; /* Azul do BFA */
+}
+
+/* Para o BCI, apenas o texto secundário fica branco. O h1 e os resultados usarão a cor principal (rosa) */
+body.theme-bci .container p, body.theme-bci .container h2 {
+    color: #FFFFFF;
+}
+
+/* Estilos para o histórico */
+.historico {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.historico-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    text-align: left;
+}
+
+/* Estilo para info do usuário e botão de logout */
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+}
+
+
+.container {
+    background-color: var(--cor-fundo-card); /* Fundo padrão para outros bancos */
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    transition: transform 0.3s ease-in-out, background 0.5s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+h1 {
+    color: var(--cor-principal);
+    margin-bottom: 10px;
+    font-size: 2.2em;
+    transition: color 0.4s ease-in-out, opacity 0.4s ease-in-out;
+}
+
+/* Adiciona uma classe para animar o título durante a mudança de tema */
+.titulo-animando {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+p {
+    color: var(--cor-secundaria);
+    margin-top: 0;
+    margin-bottom: 30px;
+    transition: color 0.4s ease-in-out;
+}
+
+.input-group {
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+}
+
+select, input[type="text"] {
+    padding: 12px;
+    border: 2px solid var(--cor-secundaria);
+    font-size: 1.1em;
+    background-color: #fff;
+    color: var(--cor-texto);
+    transition: border-color 0.4s ease-in-out;
+}
+
+input[type="text"] {
+    flex-grow: 1; /* Faz o campo crescer para preencher o espaço */
+    width: 0; /* Base de largura para o flex-grow funcionar corretamente */
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    text-align: right; /* Alinha o texto à direita */
+    padding-right: 15px; /* Adiciona espaço à direita */
+}
+
+select {
+    border-left: 1px solid #ddd;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    background-color: #e9ecef;
+    font-weight: bold;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 15px;
+    text-align: center;
+}
+
+select:focus, input[type="text"]:focus {
+    border-color: var(--cor-principal);
+    outline: none;
+}
+
+button {
+    background: linear-gradient(45deg, var(--cor-principal), var(--cor-secundaria));
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background 0.4s ease-in-out, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo para o botão quando desabilitado */
+button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+/* Botão específico para o tema BFA */
+body.theme-bfa .container button {
+    background: #002A5C; /* Fundo azul do BFA */
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.resultado, .resultado-descontado {
+    margin-top: 30px;
+}
+
+h2 {
+    color: var(--cor-texto);
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+#valorKwanza, #valorDescontado {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--cor-principal);
+    margin-top: 5px;
+    animation: fadeIn 1s ease-in-out;
+    transition: color 0.4s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Compra Online</title>
+    <style>
+        /* O seu CSS completo continua aqui */
+        :root {
+            --cor-fundo: #F0F8FF;
+            --cor-texto: #333333;
+            --cor-fundo-card: #FFFFFF;
+        }
+        body.theme-bai { --cor-principal: #0033A0; --cor-secundaria: #0055D4; }
+        body.theme-bai .container { background: linear-gradient(to bottom, #2E7D8C, #B57248); }
+        body.theme-bfa { --cor-principal: #002A5C; --cor-secundaria: #D84315; }
+        body.theme-bfa .container { background: linear-gradient(to bottom, #E65100, #D84315); }
+        body.theme-bci { --cor-principal: #E6007E; --cor-secundaria: #C3006A; }
+        body.theme-bci .container { background: linear-gradient(to bottom, #2F4B4B, #1A2E2E); }
+        
+        body { font-family: 'Arial', sans-serif; background-color: var(--cor-fundo); color: var(--cor-texto); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; padding: 15px; box-sizing: border-box; transition: background 0.5s ease; }
+        .container { background-color: var(--cor-fundo-card); padding: 40px; border-radius: 15px; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1); text-align: center; width: 100%; max-width: 450px; transition: transform 0.3s ease-in-out, background 0.5s ease; }
+        .container:hover { transform: translateY(-5px); }
+        h1 { color: var(--cor-principal); margin-bottom: 10px; font-size: 2.2em; transition: color 0.5s ease; }
+        p { color: var(--cor-secundaria); margin-top: 0; margin-bottom: 30px; transition: color 0.5s ease; }
+        
+        body.theme-bai .container h1, body.theme-bai .container p, body.theme-bai .container h2 { color: #FFFFFF; }
+        body.theme-bfa .container p, body.theme-bfa .container h2, body.theme-bfa .container h1 { color: #002A5C; }
+        body.theme-bfa .container button { background: #002A5C; }
+        body.theme-bci .container p, body.theme-bci .container h2 { color: #FFFFFF; }
+        body.theme-bai .container #valorKwanza, body.theme-bai .container #valorDescontado,
+        body.theme-bci .container #valorKwanza, body.theme-bci .container #valorDescontado { color: #FFFFFF; }
+
+        .input-group { margin-bottom: 25px; display: flex; align-items: center; }
+        select, input[type="text"] { padding: 12px; border: 2px solid var(--cor-secundaria); font-size: 1.1em; background-color: #fff; color: var(--cor-texto); transition: border-color 0.5s ease; }
+        input[type="text"] { flex-grow: 1; width: 0; border-right: none; border-radius: 8px 0 0 8px; text-align: right; padding-right: 15px; }
+        select { border-left: 1px solid #ddd; border-radius: 0 8px 8px 0; cursor: pointer; background-color: #e9ecef; font-weight: bold; -webkit-appearance: none; -moz-appearance: none; appearance: none; padding-right: 15px; text-align: center; }
+        select:focus, input:focus { border-color: var(--cor-principal); outline: none; }
+        button { background: linear-gradient(45deg, var(--cor-principal), var(--cor-secundaria)); color: #fff; border: none; padding: 15px 30px; border-radius: 8px; cursor: pointer; font-size: 1.1em; font-weight: bold; letter-spacing: 1px; transition: background 0.5s ease, transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        button:hover { transform: scale(1.05); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); }
+        .resultado, .resultado-descontado { margin-top: 30px; }
+        h2 { color: var(--cor-texto); font-size: 1.2em; margin-bottom: 5px; }
+        #valorKwanza, #valorDescontado { font-size: 2.5em; font-weight: bold; color: var(--cor-principal); margin-top: 5px; animation: fadeIn 1s ease-in-out; transition: color 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body class="theme-bai">
+
+    <div class="container" id="calculadora-container">
+        <h1>Calculadora de Compra Online</h1>
+        <p>Insira o valor em Dólares (USD) e selecione o banco.</p>
+        <div class="input-group">
+            <input type="text" id="valorDolar" placeholder="0,00" oninput="formatarInput(this)">
+            <select id="banco" onchange="mudarTema()">
+                <option value="BAI" selected>BAI</option>
+                <option value="BFA">BFA</option>
+                <option value="BCI">BCI</option>
+            </select>
+        </div>
+        <button onclick="calcular()">Calcular</button>
+        <div class="resultado">
+            <h2>Valor a Carregar no Visa Kamba:</h2>
+            <p id="valorKwanza">0,00 AOA</p>
+        </div>
+        <div class="resultado-descontado">
+            <h2>Valor Total Descontado na Conta:</h2>
+            <p id="valorDescontado">0,00 AOA</p>
+        </div>
+    </div>
+
+    <script>
+        // --- LÓGICA DA CALCULADORA COM TAXA DO BANCO ---
+
+        // Importa Supabase
+        import { supabase } from './supabase.js';
+
+        let taxaDeCambioBAI = null;
+
+        async function buscarTaxaCambioBAI() {
+            const { data, error } = await supabase
+                .from('taxas_cambio')
+                .select('taxa')
+                .eq('banco', 'BAI')
+                .single();
+            if (data && data.taxa) {
+                taxaDeCambioBAI = data.taxa;
+            } else {
+                taxaDeCambioBAI = 950.00; // fallback
+            }
+        }
+        
+        async function calcular() {
+            const btn = document.querySelector('button');
+            btn.textContent = 'A calcular...';
+            btn.disabled = true;
+
+            let valorDolarString = document.getElementById("valorDolar").value.replace(/\./g, '').replace(',', '.');
+            const valorDolar = parseFloat(valorDolarString);
+            const bancoSelecionado = document.getElementById('banco').value;
+            let custoTotalPorDolar;
+
+            switch (bancoSelecionado) {
+                case 'BFA':
+                    custoTotalPorDolar = 1100.00;
+                    break;
+                case 'BCI':
+                    custoTotalPorDolar = 1090.50;
+                    break;
+                case 'BAI':
+                default:
+                    if (!taxaDeCambioBAI) {
+                        await buscarTaxaCambioBAI();
+                    }
+                    const margemLucroBanco = 1.12; // 12% acima da taxa de câmbio
+                    custoTotalPorDolar = taxaDeCambioBAI * margemLucroBanco;
+                    break;
+            }
+
+            const taxaAcrescimo = 0.0228;
+
+            if (isNaN(valorDolar) || valorDolar <= 0) {
+                document.getElementById("valorKwanza").textContent = "Por favor, insira um valor válido.";
+                document.getElementById("valorDescontado").textContent = "0,00 AOA";
+                btn.textContent = 'Calcular';
+                btn.disabled = false;
+                return;
+            }
+
+            const valorKwanzaTotal = valorDolar * custoTotalPorDolar;
+            const valorTotalDescontado = valorKwanzaTotal * (1 + taxaAcrescimo);
+
+            document.getElementById("valorKwanza").textContent = formatarMoeda(valorKwanzaTotal) + " AOA";
+            document.getElementById("valorDescontado").textContent = formatarMoeda(valorTotalDescontado) + " AOA";
+            
+            btn.textContent = 'Calcular';
+            btn.disabled = false;
+        }
+
+        function formatarMoeda(numero) {
+            let n = numero.toFixed(2);
+            let partes = n.split('.');
+            let inteiro = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            return inteiro + "," + partes[1];
+        }
+
+        function formatarInput(input) {
+            let valor = input.value.replace(/\D/g, '');
+            if (valor === '') { input.value = ''; return; }
+            valor = (parseInt(valor, 10) / 100).toFixed(2).toString();
+            let partes = valor.split('.');
+            let inteiro = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+            input.value = inteiro + "," + (partes[1] || '00');
+        }
+
+        function mudarTema() {
+            const bancoSelecionado = document.getElementById('banco').value;
+            document.body.className = `theme-${bancoSelecionado.toLowerCase()}`;
+        }
+        
+        document.addEventListener('DOMContentLoaded', mudarTema);
+    </script>
+</body>
+</html>
+
